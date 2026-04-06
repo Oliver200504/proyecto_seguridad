@@ -1,0 +1,126 @@
+﻿@model List<proyecto_seguridad.Models.Usuario>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container-fluid mt-4">
+
+    <div class="bg-dark text-white p-3 text-center mb-4">
+        <h2>Panel de Administración</h2>
+    </div>
+
+    <div class="row">
+
+        <!-- Menú lateral -->
+        <div class="col-md-2">
+            <div class="list-group">
+                <a href="#usuarios" class="list-group-item list-group-item-action active">Usuarios</a>
+                <a href="#grupos" class="list-group-item list-group-item-action">Grupos</a>
+                <a href="#materias" class="list-group-item list-group-item-action">Materias</a>
+            </div>
+        </div>
+
+        <!-- Contenido principal -->
+        <div class="col-md-10">
+
+            <!-- USUARIOS -->
+            <section id="usuarios" class="mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h3>Usuarios</h3>
+                    <a href="/Usuario/Crear" class="btn btn-success">Nuevo Usuario</a>
+                </div>
+
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nombre Completo</th>
+                            <th>Correo</th>
+                            <th>Rol</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var u in Model)
+                        {
+                            <tr>
+                                <td>@u.NombreCompleto</td>
+                                <td>@u.Correo</td>
+                                <td>@(u.RolId == 1 ? "Administrador" : u.RolId == 2 ? "Docente" : "Alumno")</td>
+                                <td>
+                                    <a href="/Usuario/Editar/@u.Id" class="btn btn-warning btn-sm">Editar</a>
+                                    <a href="/Usuario/Eliminar/@u.Id" class="btn btn-danger btn-sm">Eliminar</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- GRUPOS -->
+            <section id="grupos" class="mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h3>Grupos</h3>
+                    <a href="/Grupo/Crear" class="btn btn-success">Nuevo Grupo</a>
+                </div>
+
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nombre del Grupo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.Grupos != null)
+                        {
+                            foreach (var g in ViewBag.Grupos)
+                            {
+                                <tr>
+                                    <td>@g.Nombre</td>
+                                    <td>
+                                        <a href="/Grupo/Editar/@g.Id" class="btn btn-warning btn-sm">Editar</a>
+                                        <a href="/Grupo/Eliminar/@g.Id" class="btn btn-danger btn-sm">Eliminar</a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- MATERIAS -->
+            <section id="materias" class="mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h3>Materias</h3>
+                    <a href="/Materia/Crear" class="btn btn-success">Nueva Materia</a>
+                </div>
+
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nombre de la Materia</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.Materias != null)
+                        {
+                            foreach (var m in ViewBag.Materias)
+                            {
+                                <tr>
+                                    <td>@m.Nombre</td>
+                                    <td>
+                                        <a href="/Materia/Editar/@m.Id" class="btn btn-warning btn-sm">Editar</a>
+                                        <a href="/Materia/Eliminar/@m.Id" class="btn btn-danger btn-sm">Eliminar</a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </section>
+
+        </div>
+
+    </div>
+    <a href="/Login/Logout" class="btn btn-danger mt-3">Cerrar Sesión</a>
+</div>

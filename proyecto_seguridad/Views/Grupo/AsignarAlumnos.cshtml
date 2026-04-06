@@ -1,0 +1,21 @@
+﻿@model dynamic
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container mt-4">
+    <h3>Asignar alumnos al grupo @ViewBag.GrupoId</h3>
+
+    <form method="post">
+        <input type="hidden" name="grupoId" value="@ViewBag.GrupoId" />
+
+        @foreach (var a in ViewBag.Alumnos)
+        {
+            var isChecked = ((List<int>)ViewBag.Asignados).Contains(a.Id) ? "checked" : "";
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="alumnos" value="@a.Id" @isChecked />
+                <label class="form-check-label">@a.NombreCompleto</label>
+            </div>
+        }
+
+        <button class="btn btn-success mt-3">Guardar Asignaciones</button>
+    </form>
+</div>

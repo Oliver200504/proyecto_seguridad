@@ -1,0 +1,28 @@
+﻿@model proyecto_seguridad.Models.Materia
+
+<div class="container mt-4">
+    <div class="bg-dark text-white p-3 text-center">
+        <h3>Crear Materia</h3>
+    </div>
+
+    <form method="post" class="mt-3">
+        <div class="mb-3">
+            <label>Nombre de la Materia</label>
+            <input type="text" name="Nombre" class="form-control" value="@Model?.Nombre" required />
+        </div>
+
+        <div class="mb-3">
+            <label>Docente</label>
+            <select name="DocenteId" class="form-select" required>
+                <option value="">Seleccione un docente</option>
+                @foreach (var d in ViewBag.Docentes)
+                {
+                    <option value="@d.Id">@d.NombreCompleto</option>
+                }
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Crear</button>
+        <a href="/Materia/Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
