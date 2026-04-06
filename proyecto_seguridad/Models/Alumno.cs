@@ -49,6 +49,13 @@ namespace proyecto_seguridad.Models
                             Semestre = Convert.ToInt32(rd["semestre"]),
                             Estatus = rd["estatus"].ToString(),
                             NombreCompleto = $"{rd["nombre"]} {rd["appaterno"]} {rd["apmaterno"]}",
+                            Usuario = new Usuario
+                            {
+                                Id = Convert.ToInt32(rd["usuario_id"]),
+                                Nombre = rd["nombre"].ToString(),
+                                ApPaterno = rd["appaterno"].ToString(),
+                                ApMaterno = rd["apmaterno"].ToString()
+                            },
                             GrupoId = rd["grupo_id"] != DBNull.Value ? Convert.ToInt32(rd["grupo_id"]) : 0,
                             NombreGrupo = rd["grupo"] != DBNull.Value ? rd["grupo"].ToString() : ""
                         });

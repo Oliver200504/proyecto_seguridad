@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using proyecto_seguridad.Models;
 using System.Collections.Generic;
 
@@ -34,6 +35,7 @@ namespace proyecto_seguridad.Controllers
         }
 
         // ASIGNAR ALUMNOS
+        [Authorize(Roles = "Admin")]
         public IActionResult AsignarAlumnos(int id)
         {
             ViewBag.GrupoId = id;
@@ -43,6 +45,7 @@ namespace proyecto_seguridad.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public IActionResult AsignarAlumnos(int grupoId, int[] alumnos)
         {
             // eliminar asignaciones antiguas
